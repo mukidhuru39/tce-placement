@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Industry Updates | TCE Placement Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #263445;
+        }
+
+        header {
+            background: #142b4a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .intro h2 {
+            color: #142b4a;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            line-height: 1.7;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        select {
+            min-width: 190px;
+        }
+
+        .updates-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(280px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .update-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .category {
+            display: inline-block;
+            background: #dce9f8;
+            color: #142b4a;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .update-card h3 {
+            color: #142b4a;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .date {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .update-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .update-card h4 {
+            color: #1769aa;
+            margin: 15px 0 8px;
+        }
+
+        .update-card ul {
+            padding-left: 20px;
+        }
+
+        .update-card li {
+            font-size: 14px;
+            margin-bottom: 7px;
+            line-height: 1.5;
+        }
+
+        .learning-box {
+            background: #f4f7fb;
+            padding: 13px;
+            border-radius: 7px;
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .source-link {
+            display: inline-block;
+            margin-top: 13px;
+            color: #1769aa;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+        }
+
+        .notice {
+            background: #fff5dc;
+            color: #765315;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 25px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        #noResults {
+            display: none;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #142b4a;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 45px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>TCE Placement Hub</h1>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Industry Updates</h2>
+
+            <p>
+                Explore emerging technologies, industry developments
+                and skills that can help you prepare for your career.
+            </p>
+        </section>
+
+        <!-- Search and category filter -->
+
+        <div class="filters">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search technologies or skills..."
+            >
+
+            <select id="categoryFilter">
+                <option value="">All Industries</option>
+            </select>
+
+        </div>
+
+        <!-- Industry cards appear here -->
+
+        <section
+            class="updates-grid"
+            id="updatesContainer">
+        </section>
+
+        <p id="noResults">
+            No matching industry updates found.
+        </p>
+
+        <div class="notice">
+            <strong>Important:</strong>
+            These entries are educational examples.
+            Visit the linked official sources to check current
+            developments and publication dates.
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 TCE Placement Hub | Student Learning Portal</p>
+    </footer>
+
+
+    <!-- Load common application functions first -->
+
+    <script src="js/app.js"></script>
+
+
+    <script>
+
+        /* =====================================
+           1. GET HTML ELEMENTS
+        ===================================== */
+
+        let updates = [];
+
+        const updatesContainer =
+            document.getElementById("updatesContainer");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const categoryFilter =
+            document.getElementById("categoryFilter");
+
+        const noResults =
+            document.getElementById("noResults");
+
+
+        /* =====================================
+           2. LOAD INDUSTRY DATA FROM JSON
+        ===================================== */
+
+        async function loadUpdates() {
+
+            try {
+
+                updates = await loadJSON(
+                    "data/industry-updates.json"
+                );
+
+                if (!Array.isArray(updates)) {
+                    throw new Error(
+                        "Industry updates JSON must contain an array."
+                    );
+                }
+
+                // Create category dropdown options.
+
+                populateCategories();
+
+                // Display all updates.
+
+                displayUpdates(updates);
+
+            } catch (error) {
+
+                console.error("Updates Loading Error:", error);
+
+                displayError(
+                    "updatesContainer",
+                    "Unable to load industry updates. Please check data/industry-updates.json."
+                );
+
+            }
+
+        }
+
+
+        /* =====================================
+           3. POPULATE CATEGORY DROPDOWN
+        ===================================== */
+
+        function populateCategories() {
+
+            const categories = updates.map(
+                item => item.category
+            );
+
+            populateDropdown(
+                categoryFilter,
+                categories,
+                "All Industries"
+            );
+
+        }
+
+
+        /* =====================================
+           4. DISPLAY INDUSTRY UPDATE CARDS
+        ===================================== */
+
+        function displayUpdates(list) {
+
+            updatesContainer.innerHTML = "";
+
+            noResults.style.display =
+                list.length === 0 ? "block" : "none";
+
+
+            list.forEach(function(item) {
+
+                const card = document.createElement("div");
+
+                card.className = "update-card";
+
+
+                // Category
+
+                const category = document.createElement("span");
+
+                category.className = "category";
+
+                category.textContent =
+                    item.category || "General";
+
+
+                // Title
+
+                const title = document.createElement("h3");
+
+                title.textContent =
+                    item.title || "Untitled Update";
+
+
+                // Date
+
+                const date = document.createElement("div");
+
+                date.className = "date";
+
+                date.textContent =
+                    "Example content date: " +
+                    formatDate(item.date);
+
+
+                // Description
+
+                const description = document.createElement("p");
+
+                description.textContent =
+                    item.description || "No description available.";
+
+
+                // Technologies heading
+
+                const technologyHeading =
+                    document.createElement("h4");
+
+                technologyHeading.textContent = "Technologies";
+
+
+                // Technologies list
+
+                const technologyList =
+                    document.createElement("ul");
+
+                (Array.isArray(item.technologies)
+                    ? item.technologies
+                    : []
+                ).forEach(function(technology) {
+
+                    const li = document.createElement("li");
+
+                    li.textContent = technology;
+
+                    technologyList.appendChild(li);
+
+                });
+
+
+                // Skills heading
+
+                const skillsHeading =
+                    document.createElement("h4");
+
+                skillsHeading.textContent = "Skills to Develop";
+
+
+                // Skills list
+
+                const skillsList =
+                    document.createElement("ul");
+
+                (Array.isArray(item.skills)
+                    ? item.skills
+                    : []
+                ).forEach(function(skill) {
+
+                    const li = document.createElement("li");
+
+                    li.textContent = skill;
+
+                    skillsList.appendChild(li);
+
+                });
+
+
+                // Learning path
+
+                const learning = document.createElement("div");
+
+                learning.className = "learning-box";
+
+                learning.textContent =
+                    "Student Learning Path: " +
+                    (item.learning || "No learning path available.");
+
+
+                // Source link
+
+                const source = document.createElement("a");
+
+                source.className = "source-link";
+
+                source.textContent =
+                    "Explore " + (item.sourceName || "Source") + " →";
+
+                if (item.sourceUrl) {
+
+                    source.href = item.sourceUrl;
+
+                    source.target = "_blank";
+
+                    source.rel = "noopener noreferrer";
+
+                } else {
+
+                    source.removeAttribute("href");
+
+                    source.textContent = "Source not available";
+
+                }
+
+
+                // Add all elements to card
+
+                card.append(
+                    category,
+                    title,
+                    date,
+                    description,
+                    technologyHeading,
+                    technologyList,
+                    skillsHeading,
+                    skillsList,
+                    learning,
+                    source
+                );
+
+
+                // Add card to page
+
+                updatesContainer.appendChild(card);
+
+            });
+
+        }
+
+
+        /* =====================================
+           5. SEARCH AND FILTER UPDATES
+        ===================================== */
+
+        function filterUpdates() {
+
+            const searchText = searchInput.value;
+
+            const selectedCategory = categoryFilter.value;
+
+
+            // Use common search function from app.js.
+
+            let filtered = searchItems(
+                updates,
+                searchText,
+                [
+                    "title",
+                    "category",
+                    "description",
+                    "technologies",
+                    "skills",
+                    "learning",
+                    "sourceName"
+                ]
+            );
+
+
+            // Apply category filter.
+
+            if (selectedCategory !== "") {
+
+                filtered = filtered.filter(function(item) {
+
+                    return item.category === selectedCategory;
+
+                });
+
+            }
+
+
+            // Display filtered results.
+
+            displayUpdates(filtered);
+
+        }
+
+
+        /* =====================================
+           6. EVENT LISTENERS
+        ===================================== */
+
+        searchInput.addEventListener(
+            "input",
+            filterUpdates
+        );
+
+        categoryFilter.addEventListener(
+            "change",
+            filterUpdates
+        );
+
+
+        /* =====================================
+           7. LOAD DATA WHEN PAGE OPENS
+        ===================================== */
+
+        loadUpdates();
+
+    </script>
+
+</body>
+
+</html>

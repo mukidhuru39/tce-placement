@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | TCE Placement Hub</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+
+            <div class="admin-icon">🛡️</div>
+
+            <h1>TCE Placement Hub</h1>
+            <h2>Administrator Login</h2>
+
+            <p>Authorized administrators only</p>
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+                    <label for="adminUsername">Admin Username</label>
+                    <input
+                        type="text"
+                        id="adminUsername"
+                        placeholder="Enter admin username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        placeholder="Enter admin password"
+                        required
+                    >
+                </div>
+
+                <p id="adminError" class="error-message"></p>
+
+                <button type="submit">Login as Admin</button>
+
+            </form>
+
+            <a href="login.html" class="back-link">
+                ← Back to Student Login
+            </a>
+
+        </div>
+    </div>
+
+    <script src="js/admin-auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,940 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | TCE Placement Hub</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+
+    <style>
+        /* =====================================
+           PAGE NAVIGATION
+           ===================================== */
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* =====================================
+           COMPANY MANAGEMENT
+           ===================================== */
+
+        .company-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .company-actions button,
+        .company-form-actions button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .company-actions button:hover,
+        .company-form-actions button:hover {
+            background: #1d4ed8;
+        }
+
+        .company-actions button:last-child {
+            background: #059669;
+        }
+
+        .company-actions button:last-child:hover {
+            background: #047857;
+        }
+
+        .company-form-container {
+            margin: 20px 0;
+            padding: 24px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .company-form-container[hidden] {
+            display: none;
+        }
+
+        .company-form-container h3 {
+            margin-bottom: 20px;
+        }
+
+        .company-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .company-form label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .company-form input,
+        .company-form textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .company-form input:focus,
+        .company-form textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+        }
+
+        .company-form textarea {
+            resize: vertical;
+        }
+
+        .company-form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .company-form-actions .secondary-button {
+            background: #6b7280;
+        }
+
+        .company-form-actions .secondary-button:hover {
+            background: #4b5563;
+        }
+
+        /* =====================================
+           COMPANY TABLE
+           ===================================== */
+
+        .company-table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .company-table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .company-table th,
+        .company-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+        }
+
+        .company-table th {
+            background: #f3f4f6;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .company-table td {
+            color: #4b5563;
+            vertical-align: middle;
+        }
+
+        .company-table tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        .company-row-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .company-row-actions button {
+            padding: 7px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .company-row-actions button[data-action="edit"] {
+            background: #2563eb;
+        }
+
+        .company-row-actions button[data-action="delete"] {
+            background: #dc2626;
+        }
+
+        .company-row-actions button:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            .company-form-container {
+                padding: 16px;
+            }
+
+            .company-actions {
+                flex-direction: column;
+            }
+
+            .company-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- =====================================
+         SIDEBAR
+         ===================================== -->
+
+    <aside class="admin-sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <h2>TCE Hub</h2>
+                <span>PLACEMENT PORTAL</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-heading">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="#companies" class="nav-link">
+                <i class="fa-solid fa-building"></i>
+                Companies
+            </a>
+
+            <a href="#alumni" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                Alumni Network
+            </a>
+
+            <a href="#updates" class="nav-link">
+                <i class="fa-solid fa-newspaper"></i>
+                Industry Updates
+            </a>
+
+            <a href="#resources" class="nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                Resources
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini-profile">
+
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <span>System Manager</span>
+                </div>
+
+            </div>
+
+            <a href="index.html" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN DASHBOARD
+         ===================================== -->
+
+    <main class="admin-main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">Workspace / Admin</span>
+
+                <h1>Admin Dashboard</h1>
+
+                <p>Manage your placement portal from one place.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    Portal Management
+                </span>
+
+                <div class="top-avatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             DASHBOARD OVERVIEW
+             ===================================== -->
+
+        <section id="overview" class="dashboard-view">
+
+            <div class="welcome-banner">
+
+                <div>
+                    <span>ADMINISTRATOR WORKSPACE</span>
+
+                    <h2>Welcome to TCE Placement Hub!</h2>
+
+                    <p>
+                        Manage companies, alumni, updates and learning
+                        resources efficiently.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Portal Overview</h2>
+                    <p>Your placement management summary</p>
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card blue">
+
+                    <div class="stat-top">
+                        <span>Companies</span>
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+
+                    <h3 id="companyCount">--</h3>
+
+                    <p>Company records</p>
+
+                </div>
+
+
+                <div class="stat-card purple">
+
+                    <div class="stat-top">
+                        <span>Alumni</span>
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <h3 id="alumniCount">--</h3>
+
+                    <p>Alumni profiles</p>
+
+                </div>
+
+
+                <div class="stat-card orange">
+
+                    <div class="stat-top">
+                        <span>Industry Updates</span>
+                        <i class="fa-solid fa-newspaper"></i>
+                    </div>
+
+                    <h3 id="updateCount">--</h3>
+
+                    <p>Published records</p>
+
+                </div>
+
+
+                <div class="stat-card green">
+
+                    <div class="stat-top">
+                        <span>Resources</span>
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h3 id="resourceCount">--</h3>
+
+                    <p>Learning materials</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MANAGEMENT CENTRE
+             ===================================== -->
+
+        <section class="management-area dashboard-view">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Management Centre</h2>
+                    <p>Select a module to manage its information.</p>
+                </div>
+
+            </div>
+
+
+            <div class="management-grid">
+
+                <a href="#companies" class="management-card">
+
+                    <div class="module-icon blue-bg">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+
+                    <h3>Company Management</h3>
+
+                    <p>
+                        Add, edit and manage company profiles
+                        and placement details.
+                    </p>
+
+                    <span>
+                        Manage Companies
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a href="#alumni" class="management-card">
+
+                    <div class="module-icon purple-bg">
+                        <i class="fa-solid fa-user-group"></i>
+                    </div>
+
+                    <h3>Alumni Management</h3>
+
+                    <p>
+                        Maintain alumni profiles, career details
+                        and professional links.
+                    </p>
+
+                    <span>
+                        Manage Alumni
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a href="#updates" class="management-card">
+
+                    <div class="module-icon orange-bg">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+
+                    <h3>Industry Updates</h3>
+
+                    <p>
+                        Publish hiring news, industry developments
+                        and announcements.
+                    </p>
+
+                    <span>
+                        Manage Updates
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a href="#resources" class="management-card">
+
+                    <div class="module-icon green-bg">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h3>Learning Resources</h3>
+
+                    <p>
+                        Organize placement preparation materials
+                        and learning links.
+                    </p>
+
+                    <span>
+                        Manage Resources
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             COMPANIES PAGE
+             ===================================== -->
+
+        <section id="companies" class="content-section">
+
+            <h2>Company Management</h2>
+
+            <p>
+                Manage company profiles and placement opportunities.
+            </p>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="company-actions">
+
+                <button type="button" id="addCompanyBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Company
+                </button>
+
+                <button type="button" id="exportCompaniesBtn">
+                    <i class="fa-solid fa-download"></i>
+                    Export Companies JSON
+                </button>
+
+            </div>
+
+
+            <!-- ADD / EDIT FORM -->
+
+            <div
+                id="companyFormContainer"
+                class="company-form-container"
+                hidden
+            >
+
+                <h3 id="companyFormTitle">Add New Company</h3>
+
+                <form id="companyForm">
+
+                    <input type="hidden" id="companyId">
+
+                    <label for="companyName">Company Name</label>
+
+                    <input
+                        type="text"
+                        id="companyName"
+                        placeholder="Enter company name"
+                        required
+                    >
+
+
+                    <label for="companyIndustry">Industry</label>
+
+                    <input
+                        type="text"
+                        id="companyIndustry"
+                        placeholder="IT, Core Electronics, Automotive"
+                        required
+                    >
+
+
+                    <label for="companyWebsite">Company Website</label>
+
+                    <input
+                        type="url"
+                        id="companyWebsite"
+                        placeholder="https://example.com"
+                    >
+
+
+                    <label for="companyDescription">
+                        Company Description
+                    </label>
+
+                    <textarea
+                        id="companyDescription"
+                        rows="3"
+                        placeholder="Enter company description"
+                    ></textarea>
+
+
+                    <label for="companyRoles">
+                        Job Roles (comma-separated)
+                    </label>
+
+                    <textarea
+                        id="companyRoles"
+                        rows="2"
+                        placeholder="Embedded Engineer, Software Engineer"
+                    ></textarea>
+
+
+                    <label for="companyDepartments">
+                        Departments (comma-separated)
+                    </label>
+
+                    <input
+                        type="text"
+                        id="companyDepartments"
+                        placeholder="ECE, EEE, CSE, IT"
+                    >
+
+
+                    <label for="companyRounds">
+                        Recruitment Rounds (comma-separated)
+                    </label>
+
+                    <textarea
+                        id="companyRounds"
+                        rows="3"
+                        placeholder="Aptitude, Technical Interview, HR Interview"
+                    ></textarea>
+
+
+                    <label for="companyTopics">
+                        Preparation Topics (comma-separated)
+                    </label>
+
+                    <textarea
+                        id="companyTopics"
+                        rows="3"
+                        placeholder="C Programming, Digital Electronics, Aptitude"
+                    ></textarea>
+
+
+                    <label for="companySkills">
+                        Skills (comma-separated)
+                    </label>
+
+                    <textarea
+                        id="companySkills"
+                        rows="3"
+                        placeholder="C, Embedded C, Verilog, Python"
+                    ></textarea>
+
+
+                    <div class="company-form-actions">
+
+                        <button type="submit">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Company
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelCompanyBtn"
+                            class="secondary-button"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- COMPANY TABLE -->
+
+            <div class="company-table-container">
+
+                <table class="company-table">
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Industry</th>
+                            <th>Departments</th>
+                            <th>Roles</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="companyTableBody">
+
+                        <tr>
+                            <td colspan="5">
+                                Loading companies...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ALUMNI PAGE
+             ===================================== -->
+
+        <section id="alumni" class="content-section">
+
+            <h2>Alumni Management</h2>
+
+            <p>
+                Manage alumni records and career information.
+            </p>
+
+            <div class="empty-state">
+                Alumni management interface will appear here.
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             INDUSTRY UPDATES PAGE
+             ===================================== -->
+
+        <section id="updates" class="content-section">
+
+            <h2>Industry Updates</h2>
+
+            <p>
+                Manage industry announcements and hiring updates.
+            </p>
+
+            <div class="empty-state">
+                Industry updates interface will appear here.
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RESOURCES PAGE
+             ===================================== -->
+
+        <section id="resources" class="content-section">
+
+            <h2>Learning Resources</h2>
+
+            <p>
+                Manage learning materials and placement preparation links.
+            </p>
+
+            <div class="empty-state">
+                Learning resources interface will appear here.
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            TCE Placement Hub © 2026 | Administrator Portal
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     ADMIN COMPANY MANAGEMENT JAVASCRIPT
+     ===================================== -->
+
+<script src="js/admin.js"></script>
+
+
+<!-- =====================================
+     PAGE NAVIGATION JAVASCRIPT
+     ===================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navLinks = document.querySelectorAll(
+        ".sidebar-nav a, .management-card"
+    );
+
+    const dashboardViews = document.querySelectorAll(
+        ".dashboard-view"
+    );
+
+    const contentSections = document.querySelectorAll(
+        ".content-section"
+    );
+
+
+    function showPage(pageId) {
+
+        // Hide Dashboard Overview and Management Centre
+        dashboardViews.forEach(section => {
+            section.style.display = "none";
+        });
+
+        // Hide all management sections
+        contentSections.forEach(section => {
+            section.classList.remove("active");
+        });
+
+
+        // Show Dashboard
+        if (pageId === "overview") {
+
+            dashboardViews.forEach(section => {
+                section.style.display = "";
+            });
+
+        }
+
+        // Show selected management page
+        else {
+
+            const selectedPage =
+                document.getElementById(pageId);
+
+            if (
+                selectedPage &&
+                selectedPage.classList.contains("content-section")
+            ) {
+                selectedPage.classList.add("active");
+            }
+
+        }
+
+
+        // Update active sidebar navigation
+        document.querySelectorAll(".sidebar-nav a").forEach(link => {
+
+            link.classList.remove("active");
+
+            if (
+                link.getAttribute("href") === "#" + pageId
+            ) {
+                link.classList.add("active");
+            }
+
+        });
+
+
+        // Scroll to top
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    // Handle sidebar and management card clicks
+    navLinks.forEach(link => {
+
+        link.addEventListener("click", function (event) {
+
+            const href = this.getAttribute("href");
+
+            if (!href || !href.startsWith("#")) return;
+
+            event.preventDefault();
+
+            const pageId = href.substring(1);
+
+            showPage(pageId);
+
+            history.replaceState(
+                null,
+                "",
+                "#" + pageId
+            );
+
+        });
+
+    });
+
+
+    // Open the selected page on initial load
+    const initialPage = window.location.hash.substring(1);
+
+    const validPages = [
+        "overview",
+        "companies",
+        "alumni",
+        "updates",
+        "resources"
+    ];
+
+    showPage(
+        validPages.includes(initialPage)
+            ? initialPage
+            : "overview"
+    );
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCE Placement Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #101c3a, #2563eb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            padding: 45px 35px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .container h1 {
+            color: #172554;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .container .subtitle {
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        .access-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .access-card {
+            padding: 30px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .access-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .access-card .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .access-card h2 {
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .access-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .access-card a {
+            display: inline-block;
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .admin-card a {
+            background: #172554;
+        }
+
+        .access-card a:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            .access-options {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .container h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>TCE Placement Hub</h1>
+
+        <p class="subtitle">
+            Welcome! Select your access type to continue.
+        </p>
+
+        <div class="access-options">
+
+            <div class="access-card">
+                <div class="icon">🎓</div>
+
+                <h2>Student Access</h2>
+
+                <p>
+                    Explore companies, alumni networks,
+                    placement resources and industry updates.
+                </p>
+
+                <a href="login.html">Student Login</a>
+            </div>
+
+            <div class="access-card admin-card">
+                <div class="icon">🛡️</div>
+
+                <h2>Admin Access</h2>
+
+                <p>
+                    Manage company information, alumni profiles,
+                    learning resources and industry updates.
+                </p>
+
+                <a href="admin.html">Admin Login</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

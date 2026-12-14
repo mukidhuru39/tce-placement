@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Details | TCE Placement Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #263445;
+        }
+
+        header {
+            background: #142b4a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .company-header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .company-header h2 {
+            color: #142b4a;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .company-header p {
+            line-height: 1.7;
+            margin-bottom: 7px;
+        }
+
+        .company-header a {
+            color: #1769aa;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .section h3 {
+            color: #142b4a;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .section p,
+        .section li {
+            line-height: 1.8;
+        }
+
+        .section ul {
+            padding-left: 22px;
+        }
+
+        .role-card {
+            background: #f4f7fb;
+            padding: 16px;
+            border-left: 4px solid #1769aa;
+            margin-bottom: 12px;
+            border-radius: 5px;
+        }
+
+        .role-card h4 {
+            margin-bottom: 8px;
+            color: #1769aa;
+        }
+
+        .notice {
+            color: #765315;
+            background: #fff5dc;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #142b4a;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .error-message {
+            color: #dc2626;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .company-header,
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>TCE Placement Hub</h1>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="container">
+
+        <a href="dashboard.html" class="back-link">
+            ← Back to Companies
+        </a>
+
+        <!-- Company information -->
+
+        <div class="company-header">
+
+            <h2 id="companyName">Loading company...</h2>
+
+            <p id="companyDescription"></p>
+
+            <p>
+                <strong>Industry:</strong>
+                <span id="companyIndustry"></span>
+            </p>
+
+            <p>
+                <strong>Website:</strong>
+                <a
+                    id="companyWebsite"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Visit Website
+                </a>
+            </p>
+
+        </div>
+
+
+        <!-- Available job roles -->
+
+        <section class="section">
+
+            <h3>Available Job Roles</h3>
+
+            <div id="rolesContainer"></div>
+
+        </section>
+
+
+        <!-- Recruitment process -->
+
+        <section class="section">
+
+            <h3>Recruitment Process</h3>
+
+            <ul id="roundsContainer"></ul>
+
+            <p class="notice">
+                Recruitment rounds shown here are illustrative examples.
+                Check the official placement notification for the actual process.
+            </p>
+
+        </section>
+
+
+        <!-- Preparation topics -->
+
+        <section class="section">
+
+            <h3>Preparation Topics</h3>
+
+            <ul id="topicsContainer"></ul>
+
+        </section>
+
+
+        <!-- Additional skills -->
+
+        <section class="section">
+
+            <h3>Additional Skills</h3>
+
+            <ul id="skillsContainer"></ul>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 TCE Placement Hub | Student Learning Portal</p>
+    </footer>
+
+
+    <!-- Common JavaScript -->
+
+    <script src="js/app.js"></script>
+
+    <!-- Company details JavaScript -->
+
+    <script src="js/company-details.js"></script>
+
+</body>
+</html>
+<script src="js/app.js"></script>
+<script src="js/company-details.js"></script>
+</body>
+</html>

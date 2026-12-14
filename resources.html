@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Preparation | TCE Placement Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #263445;
+        }
+
+        header {
+            background: #142b4a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .intro h2 {
+            color: #142b4a;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            line-height: 1.7;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        select {
+            min-width: 180px;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(280px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .category {
+            display: inline-block;
+            background: #dce9f8;
+            color: #142b4a;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .resource-card h3 {
+            color: #142b4a;
+            margin-bottom: 12px;
+        }
+
+        .resource-card p {
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .resource-card h4 {
+            margin: 15px 0 8px;
+            color: #1769aa;
+        }
+
+        .resource-card ul {
+            padding-left: 20px;
+        }
+
+        .resource-card li {
+            margin-bottom: 7px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .learning-links {
+            border-top: 1px solid #e1e6ed;
+            padding-top: 12px;
+            margin-top: 15px;
+        }
+
+        .learning-links a {
+            display: inline-block;
+            margin: 5px 0;
+            color: #1769aa;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .learning-links a:hover {
+            text-decoration: underline;
+        }
+
+        #noResults {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .notice {
+            background: #fff5dc;
+            color: #765315;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 25px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #142b4a;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 45px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>TCE Placement Hub</h1>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Placement Preparation Resources</h2>
+
+            <p>
+                Prepare for campus placements using role-based
+                technical topics, aptitude concepts and learning resources.
+            </p>
+        </section>
+
+        <!-- Search and filters -->
+
+        <div class="filters">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search topics or skills..."
+            >
+
+            <select id="departmentFilter">
+                <option value="">All Departments</option>
+            </select>
+
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+            </select>
+
+        </div>
+
+        <!-- Resource cards appear here -->
+
+        <section
+            class="resource-grid"
+            id="resourceContainer">
+        </section>
+
+        <p id="noResults">
+            No matching preparation resources found.
+        </p>
+
+        <div class="notice">
+            <strong>Note:</strong>
+            These are suggested learning resources.
+            Always check the latest official placement notification
+            for company-specific requirements.
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 TCE Placement Hub | Student Learning Portal</p>
+    </footer>
+
+
+    <!-- Load common application functions first -->
+
+    <script src="js/app.js"></script>
+
+
+    <script>
+
+        /* =====================================
+           1. INITIAL VARIABLES
+        ===================================== */
+
+        let resources = [];
+
+        const resourceContainer =
+            document.getElementById("resourceContainer");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const departmentFilter =
+            document.getElementById("departmentFilter");
+
+        const categoryFilter =
+            document.getElementById("categoryFilter");
+
+        const noResults =
+            document.getElementById("noResults");
+
+
+        /* =====================================
+           2. LOAD RESOURCE DATA FROM JSON
+        ===================================== */
+
+        async function loadResources() {
+
+            try {
+
+                resources = await loadJSON("data/resources.json");
+
+                if (!Array.isArray(resources)) {
+                    throw new Error("Resources JSON must contain an array.");
+                }
+
+                // Create dropdown options from JSON data.
+
+                populateDropdown(
+                    departmentFilter,
+                    resources.map(resource => resource.department),
+                    "All Departments"
+                );
+
+                populateDropdown(
+                    categoryFilter,
+                    resources.map(resource => resource.category),
+                    "All Categories"
+                );
+
+                // Display all resources initially.
+
+                displayResources(resources);
+
+            } catch (error) {
+
+                console.error("Resource Loading Error:", error);
+
+                displayError(
+                    "resourceContainer",
+                    "Unable to load preparation resources. Please check data/resources.json and try again."
+                );
+
+                noResults.style.display = "none";
+
+            }
+
+        }
+
+
+        /* =====================================
+           3. DISPLAY RESOURCE CARDS
+        ===================================== */
+
+        function displayResources(list) {
+
+            resourceContainer.innerHTML = "";
+
+            noResults.style.display =
+                list.length === 0 ? "block" : "none";
+
+
+            list.forEach(function(resource) {
+
+                const card = document.createElement("div");
+
+                card.className = "resource-card";
+
+
+                // Category
+
+                const category = document.createElement("span");
+
+                category.className = "category";
+
+                category.textContent =
+                    resource.category || "General";
+
+
+                // Title
+
+                const title = document.createElement("h3");
+
+                title.textContent =
+                    resource.title || "Untitled Resource";
+
+
+                // Description
+
+                const description = document.createElement("p");
+
+                description.textContent =
+                    resource.description || "No description available.";
+
+
+                // Department
+
+                const department = document.createElement("p");
+
+                department.textContent =
+                    "Department: " + (resource.department || "Not specified");
+
+
+                // Target role
+
+                const role = document.createElement("p");
+
+                role.textContent =
+                    "Target Role: " + (resource.role || "All Roles");
+
+
+                // Preparation topics heading
+
+                const topicsHeading = document.createElement("h4");
+
+                topicsHeading.textContent = "Preparation Topics";
+
+
+                // Preparation topics list
+
+                const topicList = document.createElement("ul");
+
+                const topics = Array.isArray(resource.topics)
+                    ? resource.topics
+                    : [];
+
+                topics.forEach(function(topic) {
+
+                    const item = document.createElement("li");
+
+                    item.textContent = topic;
+
+                    topicList.appendChild(item);
+
+                });
+
+
+                // Learning resources section
+
+                const linksContainer = document.createElement("div");
+
+                linksContainer.className = "learning-links";
+
+
+                const linksHeading = document.createElement("h4");
+
+                linksHeading.textContent = "Learning Resources";
+
+                linksContainer.appendChild(linksHeading);
+
+
+                const learningResources = Array.isArray(resource.resources)
+                    ? resource.resources
+                    : [];
+
+
+                learningResources.forEach(function(item) {
+
+                    if (!item.url || !item.name) {
+                        return;
+                    }
+
+                    const link = document.createElement("a");
+
+                    link.textContent = item.name;
+
+                    link.href = item.url;
+
+                    link.target = "_blank";
+
+                    link.rel = "noopener noreferrer";
+
+                    linksContainer.appendChild(link);
+
+                    linksContainer.appendChild(
+                        document.createElement("br")
+                    );
+
+                });
+
+
+                // Add all elements to the card.
+
+                card.append(
+                    category,
+                    title,
+                    description,
+                    department,
+                    role,
+                    topicsHeading,
+                    topicList,
+                    linksContainer
+                );
+
+
+                resourceContainer.appendChild(card);
+
+            });
+
+        }
+
+
+        /* =====================================
+           4. SEARCH AND FILTER RESOURCES
+        ===================================== */
+
+        function filterResources() {
+
+            const searchText = searchInput.value;
+
+            const selectedDepartment =
+                departmentFilter.value;
+
+            const selectedCategory =
+                categoryFilter.value;
+
+
+            // Use common search function from app.js.
+
+            let filtered = searchItems(
+                resources,
+                searchText,
+                [
+                    "title",
+                    "description",
+                    "role",
+                    "category",
+                    "topics"
+                ]
+            );
+
+
+            // Department filter.
+
+            filtered = filtered.filter(function(resource) {
+
+                const matchesDepartment =
+                    selectedDepartment === "" ||
+                    resource.department === selectedDepartment ||
+                    resource.department === "All";
+
+                return matchesDepartment;
+
+            });
+
+
+            // Category filter.
+
+            filtered = filtered.filter(function(resource) {
+
+                const matchesCategory =
+                    selectedCategory === "" ||
+                    resource.category === selectedCategory;
+
+                return matchesCategory;
+
+            });
+
+
+            displayResources(filtered);
+
+        }
+
+
+        /* =====================================
+           5. EVENT LISTENERS
+        ===================================== */
+
+        searchInput.addEventListener(
+            "input",
+            filterResources
+        );
+
+        departmentFilter.addEventListener(
+            "change",
+            filterResources
+        );
+
+        categoryFilter.addEventListener(
+            "change",
+            filterResources
+        );
+
+
+        /* =====================================
+           6. LOAD DATA WHEN PAGE OPENS
+        ===================================== */
+
+        loadResources();
+
+    </script>
+
+</body>
+</html>
