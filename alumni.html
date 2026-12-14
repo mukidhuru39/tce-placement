@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TCE Alumni Network</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #263445;
+        }
+
+        header {
+            background: #142b4a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            color: #142b4a;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            line-height: 1.7;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        select {
+            min-width: 170px;
+        }
+
+        .alumni-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(260px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .alumni-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            background: #dce9f8;
+            color: #142b4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .alumni-card h3 {
+            color: #142b4a;
+            margin-bottom: 12px;
+        }
+
+        .alumni-card p {
+            margin: 9px 0;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .company {
+            color: #1769aa;
+            font-weight: bold;
+        }
+
+        .skills {
+            border-top: 1px solid #e1e6ed;
+            padding-top: 12px;
+            margin-top: 12px;
+            line-height: 1.8;
+        }
+
+        .experience {
+            background: #f4f7fb;
+            padding: 13px;
+            border-radius: 7px;
+            margin-top: 13px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .linkedin {
+            display: inline-block;
+            margin-top: 15px;
+            background: #1769aa;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .notice {
+            background: #fff5dc;
+            color: #765315;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 25px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        #noResults {
+            display: none;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #142b4a;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 45px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>TCE Placement Hub</h1>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>TCE Alumni Network</h2>
+
+            <p>
+                Explore alumni career journeys, companies, job roles,
+                technical skills and professional experiences.
+                Learn from the career paths of TCE graduates.
+            </p>
+        </section>
+
+        <!-- Search and filters -->
+
+        <div class="filters">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search alumni, company or role..."
+            >
+
+            <select id="companyFilter">
+                <option value="all">All Companies</option>
+            </select>
+
+            <select id="departmentFilter">
+                <option value="all">All Departments</option>
+            </select>
+
+        </div>
+
+        <!-- Alumni cards will appear here -->
+
+        <section
+            class="alumni-grid"
+            id="alumniContainer">
+        </section>
+
+        <p id="noResults">
+            No matching alumni found.
+        </p>
+
+        <div class="notice">
+            <strong>Note:</strong>
+            The current profiles are fictional sample records.
+            Publish real alumni details only with their permission.
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 TCE Placement Hub | Student Learning Portal</p>
+    </footer>
+
+
+    <!-- Load common JavaScript functions first -->
+
+    <script src="js/app.js"></script>
+
+
+    <script>
+
+        // Store alumni records retrieved from JSON.
+
+        let alumni = [];
+
+
+        // Get HTML elements.
+
+        const alumniContainer =
+            document.getElementById("alumniContainer");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const companyFilter =
+            document.getElementById("companyFilter");
+
+        const departmentFilter =
+            document.getElementById("departmentFilter");
+
+        const noResults =
+            document.getElementById("noResults");
+
+
+        // Load alumni information using app.js.
+
+        async function loadAlumni() {
+
+            try {
+
+                // Use the common JSON loader from app.js.
+
+                alumni = await loadJSON("data/alumni.json");
+
+                // Ensure the JSON contains an array.
+
+                if (!Array.isArray(alumni)) {
+                    throw new Error(
+                        "alumni.json must contain an array of records."
+                    );
+                }
+
+                // Populate company and department filters.
+
+                populateFilters();
+
+                // Display all alumni initially.
+
+                displayAlumni(alumni);
+
+            } catch (error) {
+
+                console.error("Error loading alumni:", error);
+
+                alumniContainer.textContent =
+                    "Unable to load alumni information. Check your JSON file and Live Server.";
+
+                noResults.style.display = "none";
+
+            }
+
+        }
+
+
+        // Add unique companies and departments to dropdowns.
+
+        function populateFilters() {
+
+            const companies = [
+                ...new Set(
+                    alumni.map(person => person.company)
+                )
+            ];
+
+            const departments = [
+                ...new Set(
+                    alumni.map(person => person.department)
+                )
+            ];
+
+
+            // Add companies.
+
+            companies
+                .filter(Boolean)
+                .sort()
+                .forEach(function(company) {
+
+                    const option = document.createElement("option");
+
+                    option.value = company;
+                    option.textContent = company;
+
+                    companyFilter.appendChild(option);
+
+                });
+
+
+            // Add departments.
+
+            departments
+                .filter(Boolean)
+                .sort()
+                .forEach(function(department) {
+
+                    const option = document.createElement("option");
+
+                    option.value = department;
+                    option.textContent = department;
+
+                    departmentFilter.appendChild(option);
+
+                });
+
+        }
+
+
+        // Create and display alumni cards.
+
+        function displayAlumni(list) {
+
+            alumniContainer.innerHTML = "";
+
+            noResults.style.display =
+                list.length === 0 ? "block" : "none";
+
+
+            list.forEach(function(person) {
+
+                const card = document.createElement("div");
+
+                card.className = "alumni-card";
+
+
+                // Avatar.
+
+                const avatar = document.createElement("div");
+
+                avatar.className = "avatar";
+
+                avatar.textContent =
+                    (person.name || "?").charAt(0).toUpperCase();
+
+
+                // Name.
+
+                const name = document.createElement("h3");
+
+                name.textContent = person.name || "Name unavailable";
+
+
+                // Graduation year.
+
+                const year = document.createElement("p");
+
+                year.textContent =
+                    "Graduation Year: " + (person.year || "Not available");
+
+
+                // Department.
+
+                const department = document.createElement("p");
+
+                department.textContent =
+                    "Department: " + (person.department || "Not available");
+
+
+                // Company.
+
+                const company = document.createElement("p");
+
+                company.className = "company";
+
+                company.textContent =
+                    person.company || "Company not available";
+
+
+                // Job role.
+
+                const role = document.createElement("p");
+
+                role.textContent =
+                    "Job Role: " + (person.role || "Not available");
+
+
+                // Technical skills.
+
+                const skills = document.createElement("div");
+
+                skills.className = "skills";
+
+                skills.textContent =
+                    "Technical Skills: " +
+                    (Array.isArray(person.skills)
+                        ? person.skills.join(", ")
+                        : "Not provided");
+
+
+                // Experience.
+
+                const experience = document.createElement("div");
+
+                experience.className = "experience";
+
+                experience.textContent =
+                    "Experience: " +
+                    (person.experience || "Not provided");
+
+
+                // Add elements to card.
+
+                card.append(
+                    avatar,
+                    name,
+                    year,
+                    department,
+                    company,
+                    role,
+                    skills,
+                    experience
+                );
+
+
+                // Display LinkedIn only if a URL is supplied.
+
+                if (person.linkedin) {
+
+                    const linkedin = document.createElement("a");
+
+                    linkedin.className = "linkedin";
+
+                    linkedin.href = person.linkedin;
+
+                    linkedin.textContent = "View LinkedIn Profile";
+
+                    linkedin.target = "_blank";
+
+                    linkedin.rel = "noopener noreferrer";
+
+                    card.appendChild(linkedin);
+
+                }
+
+
+                alumniContainer.appendChild(card);
+
+            });
+
+        }
+
+
+        // Search and filter alumni.
+
+        function filterAlumni() {
+
+            const searchText =
+                searchInput.value.toLowerCase().trim();
+
+            const selectedCompany =
+                companyFilter.value;
+
+            const selectedDepartment =
+                departmentFilter.value;
+
+
+            const filtered = alumni.filter(function(person) {
+
+                const searchableText = (
+
+                    (person.name || "") + " " +
+                    (person.company || "") + " " +
+                    (person.role || "") + " " +
+                    (person.department || "") + " " +
+
+                    (
+                        Array.isArray(person.skills)
+                            ? person.skills.join(" ")
+                            : ""
+                    )
+
+                ).toLowerCase();
+
+
+                const matchesSearch =
+                    searchableText.includes(searchText);
+
+
+                const matchesCompany =
+                    selectedCompany === "all" ||
+                    person.company === selectedCompany;
+
+
+                const matchesDepartment =
+                    selectedDepartment === "all" ||
+                    person.department === selectedDepartment;
+
+
+                return (
+                    matchesSearch &&
+                    matchesCompany &&
+                    matchesDepartment
+                );
+
+            });
+
+
+            displayAlumni(filtered);
+
+        }
+
+
+        // Listen for user actions.
+
+        searchInput.addEventListener(
+            "input",
+            filterAlumni
+        );
+
+        companyFilter.addEventListener(
+            "change",
+            filterAlumni
+        );
+
+        departmentFilter.addEventListener(
+            "change",
+            filterAlumni
+        );
+
+
+        // Start loading the data.
+
+        loadAlumni();
+
+    </script>
+
+</body>
+</html>

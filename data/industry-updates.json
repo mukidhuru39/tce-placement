@@ -1,0 +1,113 @@
+
+[
+    {
+        "id": 1,
+        "title": "Electric Vehicles and Automotive Electronics",
+        "category": "Automotive",
+        "date": "2026-12-01",
+        "description": "Modern vehicles use electronic control units, sensors, communication networks and embedded software to manage vehicle functions.",
+        "technologies": [
+            "Automotive Embedded Systems",
+            "CAN Protocol",
+            "Battery Management Systems",
+            "AUTOSAR"
+        ],
+        "skills": [
+            "Embedded C",
+            "Microcontrollers",
+            "CAN Communication",
+            "Automotive Electronics"
+        ],
+        "learning": "Study automotive communication protocols, microcontrollers and battery management systems.",
+        "sourceName": "Bosch Mobility",
+        "sourceUrl": "https://www.bosch-mobility.com/"
+    },
+    {
+        "id": 2,
+        "title": "Edge AI and TinyML",
+        "category": "Artificial Intelligence",
+        "date": "2026-12-02",
+        "description": "Edge AI enables machine learning models to run directly on embedded devices instead of sending every operation to cloud servers.",
+        "technologies": [
+            "TinyML",
+            "TensorFlow Lite Micro",
+            "Edge AI",
+            "Embedded Machine Learning"
+        ],
+        "skills": [
+            "Python",
+            "C and C++",
+            "Machine Learning Basics",
+            "Microcontrollers"
+        ],
+        "learning": "Start with Python and machine learning fundamentals, then explore running small models on microcontrollers.",
+        "sourceName": "TensorFlow",
+        "sourceUrl": "https://www.tensorflow.org/lite/microcontrollers"
+    },
+    {
+        "id": 3,
+        "title": "Internet of Things and Smart Devices",
+        "category": "IoT",
+        "date": "2026-12-03",
+        "description": "IoT systems connect sensors, controllers and smart devices to collect data and enable remote monitoring.",
+        "technologies": [
+            "ESP32",
+            "MQTT",
+            "Wi-Fi",
+            "Cloud Platforms"
+        ],
+        "skills": [
+            "Embedded C",
+            "Python",
+            "Sensor Interfacing",
+            "Communication Protocols"
+        ],
+        "learning": "Build a sensor monitoring project using a microcontroller and learn how MQTT transfers data.",
+        "sourceName": "Espressif Systems",
+        "sourceUrl": "https://www.espressif.com/"
+    },
+    {
+        "id": 4,
+        "title": "Semiconductor and VLSI Design",
+        "category": "Semiconductors",
+        "date": "2026-12-04",
+        "description": "Semiconductor engineering involves designing, verifying and testing integrated circuits used in computing and electronic devices.",
+        "technologies": [
+            "RTL Design",
+            "Verilog",
+            "SystemVerilog",
+            "FPGA"
+        ],
+        "skills": [
+            "Digital Electronics",
+            "Verilog HDL",
+            "Logic Design",
+            "Digital Verification"
+        ],
+        "learning": "Strengthen digital logic fundamentals and practise Verilog design and simulation.",
+        "sourceName": "IEEE",
+        "sourceUrl": "https://www.ieee.org/"
+    },
+    {
+        "id": 5,
+        "title": "Industrial Automation and Robotics",
+        "category": "Automation",
+        "date": "2026-12-05",
+        "description": "Industrial automation uses controllers, sensors, communication systems and robotics to improve manufacturing processes.",
+        "technologies": [
+            "PLC",
+            "SCADA",
+            "Industrial IoT",
+            "Robotics"
+        ],
+        "skills": [
+            "Control Systems",
+            "Sensors",
+            "Microcontrollers",
+            "Industrial Communication"
+        ],
+        "learning": "Learn control systems, sensor interfacing and the basics of PLC programming.",
+        "sourceName": "Siemens",
+        "sourceUrl": "https://www.siemens.com/"
+    }
+]

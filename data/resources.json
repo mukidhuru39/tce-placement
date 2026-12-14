@@ -1,0 +1,179 @@
+
+[
+    {
+        "id": 1,
+        "title": "C Programming Fundamentals",
+        "department": "ECE",
+        "role": "Embedded Systems Engineer",
+        "category": "Programming",
+        "topics": [
+            "Variables and data types",
+            "Loops and conditional statements",
+            "Arrays and strings",
+            "Pointers",
+            "Structures",
+            "Functions"
+        ],
+        "description": "Learn C programming concepts required for embedded software development.",
+        "resources": [
+            {
+                "name": "Learn-C.org",
+                "url": "https://www.learn-c.org/"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Embedded Systems Preparation",
+        "department": "ECE",
+        "role": "Embedded Systems Engineer",
+        "category": "Core ECE",
+        "topics": [
+            "Microcontroller architecture",
+            "GPIO programming",
+            "Timers and interrupts",
+            "ADC and DAC",
+            "UART",
+            "SPI and I2C"
+        ],
+        "description": "Understand microcontrollers, peripherals and embedded system fundamentals.",
+        "resources": [
+            {
+                "name": "Arduino Documentation",
+                "url": "https://docs.arduino.cc/"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Digital Electronics",
+        "department": "ECE",
+        "role": "Electronics Engineer",
+        "category": "Core ECE",
+        "topics": [
+            "Number systems",
+            "Logic gates",
+            "Boolean algebra",
+            "Combinational circuits",
+            "Flip-flops",
+            "Counters and registers"
+        ],
+        "description": "Prepare digital electronics concepts commonly used in electronics engineering.",
+        "resources": [
+            {
+                "name": "NPTEL",
+                "url": "https://nptel.ac.in/"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "Python Programming",
+        "department": "All",
+        "role": "Software Developer",
+        "category": "Programming",
+        "topics": [
+            "Python syntax",
+            "Lists and tuples",
+            "Dictionaries and sets",
+            "Functions",
+            "Object-oriented programming",
+            "File handling"
+        ],
+        "description": "Build programming fundamentals using Python.",
+        "resources": [
+            {
+                "name": "Python Official Tutorial",
+                "url": "https://docs.python.org/3/tutorial/"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Data Structures and Algorithms",
+        "department": "All",
+        "role": "Software Developer",
+        "category": "Computer Science",
+        "topics": [
+            "Arrays",
+            "Linked lists",
+            "Stacks and queues",
+            "Searching and sorting",
+            "Trees",
+            "Time complexity"
+        ],
+        "description": "Develop problem-solving skills and understand common data structures.",
+        "resources": [
+            {
+                "name": "GeeksforGeeks",
+                "url": "https://www.geeksforgeeks.org/data-structures/"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "Database Management Systems",
+        "department": "All",
+        "role": "Software Developer",
+        "category": "Computer Science",
+        "topics": [
+            "DBMS fundamentals",
+            "Relational databases",
+            "Primary and foreign keys",
+            "SQL queries",
+            "Joins",
+            "Normalization"
+        ],
+        "description": "Learn database concepts and practice SQL queries.",
+        "resources": [
+            {
+                "name": "W3Schools SQL Tutorial",
+                "url": "https://www.w3schools.com/sql/"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "Computer Networks",
+        "department": "EEE",
+        "role": "Software Developer",
+        "category": "Computer Science",
+        "topics": [
+            "OSI model",
+            "TCP/IP model",
+            "IP addressing",
+            "TCP and UDP",
+            "DNS",
+            "HTTP and HTTPS"
+        ],
+        "description": "Understand computer communication and networking fundamentals.",
+        "resources": [
+            {
+                "name": "Cisco Networking Academy",
+                "url": "https://www.netacad.com/"
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "title": "Aptitude and Logical Reasoning",
+        "department": "CSE",
+        "role": "All Roles",
+        "category": "Aptitude",
+        "topics": [
+            "Percentages",
+            "Time and work",
+            "Time and distance",
+            "Ratios and proportions",
+            "Number series",
+            "Logical reasoning"
+        ],
+        "description": "Practice quantitative aptitude and logical reasoning for placement assessments.",
+        "resources": [
+            {
+                "name": "IndiaBIX",
+                "url": "https://www.indiabix.com/"
+            }
+        ]
+    }
+]

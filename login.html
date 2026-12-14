@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | TCE Placement Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #142b4a;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .login-box {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: #142b4a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .input-group input[type="text"],
+        .input-group input[type="password"] {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #2563eb;
+        }
+
+        .show-password {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .show-password label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-button:hover {
+            background: #1d4ed8;
+        }
+
+        #message {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .password-rules {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            .login-box {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>TCE Placement Hub</h1>
+        <p>Your Campus Placement Preparation Portal</p>
+    </header>
+
+    <main class="login-container">
+
+        <div class="login-box">
+
+            <h2>Student Login</h2>
+
+            <p class="subtitle">
+                Welcome! Login to explore campus placement opportunities.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="studentName">Student Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <div class="show-password">
+                        <input type="checkbox" id="showPassword">
+                        <label for="showPassword">Show Password</label>
+                    </div>
+
+                    <div class="password-rules">
+                        <strong>Password requirements:</strong><br>
+                        • Minimum 4 letters (A-Z)<br>
+                        • At least 1 number (0-9)<br>
+                        • At least 1 special character (@, #, $, !)
+                    </div>
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login
+                </button>
+
+                <p id="message" role="alert"></p>
+
+            </form>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 TCE Placement Hub. Developed for TCE Students.</p>
+    </footer>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+        const studentName = document.getElementById("studentName");
+        const password = document.getElementById("password");
+        const showPassword = document.getElementById("showPassword");
+        const message = document.getElementById("message");
+
+        // Show or hide password
+        showPassword.addEventListener("change", function () {
+            password.type = showPassword.checked ? "text" : "password";
+        });
+
+        // Login validation
+        loginForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const name = studentName.value.trim();
+            const enteredPassword = password.value;
+
+            // Check name
+            if (name === "") {
+                message.style.color = "red";
+                message.textContent = "Please enter your student name.";
+                return;
+            }
+
+            // Password validation
+            const hasFourLetters = (enteredPassword.match(/[A-Za-z]/g) || []).length >= 4;
+            const hasNumber = /[0-9]/.test(enteredPassword);
+            const hasSpecialCharacter = /[^A-Za-z0-9\s]/.test(enteredPassword);
+
+            if (!hasFourLetters || !hasNumber || !hasSpecialCharacter) {
+
+                message.style.color = "red";
+                message.textContent =
+                    "Invalid password! Enter at least 4 letters, 1 number and 1 special character.";
+
+                return;
+            }
+
+            // Save student name
+            sessionStorage.setItem("studentName", name);
+
+            message.style.color = "green";
+            message.textContent = "Login successful! Opening dashboard...";
+
+            // Redirect to dashboard
+            setTimeout(function () {
+                window.location.href = "dashboard.html";
+            }, 500);
+
+        });
+
+    </script>
+
+</body>
+</html>

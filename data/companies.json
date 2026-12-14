@@ -1,0 +1,171 @@
+
+[
+    {
+        "id": "tcs",
+        "name": "TCS",
+        "industry": "Information Technology",
+        "website": "https://www.tcs.com/",
+        "description": "A global IT services and consulting company.",
+        "roles": [
+            "Software Developer",
+            "Systems Engineer"
+        ],
+        "departments": [
+            "CSE",
+            "ECE",
+            "EEE"
+        ],
+        "rounds": [
+            "Online Aptitude and Reasoning Test",
+            "Programming and Coding Assessment",
+            "Technical Interview",
+            "Managerial Interview",
+            "HR Interview"
+        ],
+        "topics": [
+            "C Programming",
+            "Python Programming",
+            "Data Structures and Algorithms",
+            "Object-Oriented Programming",
+            "Database Management Systems",
+            "Operating Systems",
+            "Computer Networks",
+            "Quantitative Aptitude",
+            "Logical Reasoning"
+        ],
+        "skills": [
+            "Problem Solving",
+            "Programming Fundamentals",
+            "Analytical Thinking",
+            "Communication Skills",
+            "Teamwork"
+        ]
+    },
+    {
+        "id": "zoho",
+        "name": "Zoho",
+        "industry": "Software and Technology",
+        "website": "https://www.zoho.com/",
+        "description": "A software company developing business applications.",
+        "roles": [
+            "Software Developer",
+            "Web Developer"
+        ],
+        "departments": [
+            "CSE",
+            "ECE"
+        ],
+        "rounds": [
+            "Written Assessment",
+            "Programming and Problem-Solving Test",
+            "Technical Interview",
+            "Advanced Technical Discussion",
+            "HR Interview"
+        ],
+        "topics": [
+            "C Programming",
+            "C++ or Java",
+            "Python Programming",
+            "Data Structures",
+            "Algorithms",
+            "Object-Oriented Programming",
+            "String Manipulation",
+            "Arrays and Linked Lists",
+            "Database Fundamentals",
+            "Logical Reasoning"
+        ],
+        "skills": [
+            "Strong Programming Fundamentals",
+            "Problem Solving",
+            "Logical Thinking",
+            "Debugging",
+            "Code Optimization",
+            "Communication Skills"
+        ]
+    },
+    {
+        "id": "bosch",
+        "name": "Bosch",
+        "industry": "Automotive and Engineering",
+        "website": "https://www.bosch.com/",
+        "description": "A global engineering and technology company.",
+        "roles": [
+            "Embedded Systems Engineer",
+            "Electronics Engineer"
+        ],
+        "departments": [
+            "ECE",
+            "EEE"
+        ],
+        "rounds": [
+            "Online Aptitude Assessment",
+            "Technical Assessment",
+            "Core Electronics and Embedded Systems Interview",
+            "Technical or Managerial Discussion",
+            "HR Interview"
+        ],
+        "topics": [
+            "C Programming",
+            "Embedded C",
+            "Microcontrollers",
+            "Microprocessors",
+            "Digital Electronics",
+            "Analog Electronics",
+            "Communication Protocols",
+            "UART, SPI and I2C",
+            "Operating Systems",
+            "Basic Control Systems"
+        ],
+        "skills": [
+            "Embedded Systems Development",
+            "Hardware and Software Debugging",
+            "Microcontroller Programming",
+            "Problem Solving",
+            "Electronics Fundamentals",
+            "Communication Skills"
+        ]
+    },
+    {
+        "id": "accenture",
+        "name": "Accenture",
+        "industry": "IT and Consulting",
+        "website": "https://www.accenture.com/",
+        "description": "A global professional services and technology company.",
+        "roles": [
+            "Application Developer",
+            "Software Engineer"
+        ],
+        "departments": [
+            "CSE",
+            "ECE",
+            "EEE"
+        ],
+        "rounds": [
+            "Cognitive and Technical Assessment",
+            "Coding Assessment",
+            "Communication Assessment",
+            "Technical Interview",
+            "HR Interview"
+        ],
+        "topics": [
+            "C Programming",
+            "Python Programming",
+            "Java Fundamentals",
+            "Data Structures",
+            "Database Management Systems",
+            "SQL",
+            "Operating Systems",
+            "Computer Networks",
+            "Quantitative Aptitude",
+            "Logical Reasoning"
+        ],
+        "skills": [
+            "Programming Fundamentals",
+            "Analytical Thinking",
+            "Problem Solving",
+            "Communication Skills",
+            "Adaptability",
+            "Teamwork"
+        ]
+    }
+]

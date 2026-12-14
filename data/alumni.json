@@ -1,0 +1,68 @@
+
+[
+  {
+    "id": 1,
+    "name": "Sample Alumni 1",
+    "year": 2023,
+    "department": "ECE",
+    "company": "Bosch",
+    "role": "Embedded Systems Engineer",
+    "skills": ["Embedded C", "STM32", "RTOS", "Microcontrollers"],
+    "experience": "Working on embedded software development and real-time systems.",
+    "email": "alumni1@example.com",
+    "phone": "+91 90000 10001",
+    "linkedin": "https://www.linkedin.com/in/sample-alumni-1/"
+  },
+  {
+    "id": 2,
+    "name": "Sample Alumni 2",
+    "year": 2024,
+    "department": "CSE",
+    "company": "TCS",
+    "role": "Systems Engineer",
+    "skills": ["C Programming", "Python", "SQL", "Problem Solving"],
+    "experience": "Working on software applications and system development.",
+    "email": "alumni2@example.com",
+    "phone": "+91 90000 10002",
+    "linkedin": "https://www.linkedin.com/in/sample-alumni-2/"
+  },
+  {
+    "id": 3,
+    "name": "Sample Alumni 3",
+    "year": 2023,
+    "department": "EEE",
+    "company": "Zoho",
+    "role": "Software Developer",
+    "skills": ["Java", "Data Structures", "JavaScript", "SQL"],
+    "experience": "Developing software products and web applications.",
+    "email": "alumni3@example.com",
+    "phone": "+91 90000 10003",
+    "linkedin": "https://www.linkedin.com/in/sample-alumni-3/"
+  },
+  {
+    "id": 4,
+    "name": "Sample Alumni 4",
+    "year": 2022,
+    "department": "EEE",
+    "company": "Accenture",
+    "role": "Application Developer",
+    "skills": ["Python", "SQL", "Problem Solving", "Communication"],
+    "experience": "Working on application development and technology solutions.",
+    "email": "alumni4@example.com",
+    "phone": "+91 90000 10004",
+    "linkedin": "https://www.linkedin.com/in/sample-alumni-4/"
+  },
+  {
+    "id": 5,
+    "name": "Sample Alumni 5",
+    "year": 2024,
+    "department": "ECE",
+    "company": "Bosch",
+    "role": "Electronics Engineer",
+    "skills": ["Digital Electronics", "MATLAB", "Embedded Systems", "Circuit Design"],
+    "experience": "Working on electronics systems and engineering projects.",
+    "email": "alumni5@example.com",
+    "phone": "+91 90000 10005",
+    "linkedin": "https://www.linkedin.com/in/sample-alumni-5/"
+  }
+]
